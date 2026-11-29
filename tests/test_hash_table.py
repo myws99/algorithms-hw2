@@ -1,9 +1,19 @@
+import subprocess
+import sys
 import unittest
+from unittest.mock import patch
 
-from src.hash_table import HashTable
+from src.hash_table import HashTable, LinearProbingHashTable
 
 
 class HashTableTests(unittest.TestCase):
+    table_class = HashTable
+
+    def setUp(self):
+        table_class_patcher = patch(f"{__name__}.HashTable", self.table_class)
+        table_class_patcher.start()
+        self.addCleanup(table_class_patcher.stop)
+
     def test_empty_table_lookup_and_delete(self):
         table = HashTable(5)
 
@@ -57,6 +67,57 @@ class HashTableTests(unittest.TestCase):
         table = HashTable(bucket_count)
 
         self.assertEqual(table.hash_key(key), expected)
+
+
+class LinearProbingHashTableTests(HashTableTests):
+    table_class = LinearProbingHashTable
+
+    def test_probe_wraps_from_last_bucket_to_first(self):
+        table = self.table_class(3)
+
+        table.insert("b", "last bucket")
+        table.insert("e", "wrapped bucket")
+
+        self.assertEqual(table.get("b"), "last bucket")
+        self.assertEqual(table.get("e"), "wrapped bucket")
+
+    def test_inserting_a_new_key_into_a_full_table_raises_overflow(self):
+        table = self.table_class(2)
+        table.insert("a", "first")
+        table.insert("b", "second")
+
+        with self.assertRaises(OverflowError):
+            table.insert("c", "third")
+
+    def test_missing_lookup_in_a_full_table_returns_none(self):
+        code = (
+            "from src.hash_table import LinearProbingHashTable\n"
+            "table = LinearProbingHashTable(2)\n"
+            "table.insert('a', 'first')\n"
+            "table.insert('b', 'second')\n"
+            "print(table.get('missing'))\n"
+        )
+
+        result = subprocess.run(
+            [sys.executable, "-c", code],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=2,
+        )
+
+        self.assertEqual(result.stdout.strip(), "None")
+
+    def test_lookup_after_deleting_a_key_in_the_probe_sequence(self):
+        table = self.table_class(3)
+        table.insert("b", "first")
+        table.insert("e", "deleted")
+        table.insert("h", "after deleted key")
+
+        self.assertTrue(table.delete("e"))
+
+        self.assertEqual(table.get("b"), "first")
+        self.assertEqual(table.get("h"), "after deleted key")
 
 
 if __name__ == "__main__":

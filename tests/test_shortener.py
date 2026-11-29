@@ -1,9 +1,18 @@
 import unittest
+from unittest.mock import patch
 
+from src.hash_table import HashTable, LinearProbingHashTable
 from src.shortener import URLShortener
 
 
 class URLShortenerTests(unittest.TestCase):
+    table_class = HashTable
+
+    def setUp(self):
+        table_class_patcher = patch("src.shortener.HashTable", self.table_class)
+        table_class_patcher.start()
+        self.addCleanup(table_class_patcher.stop)
+
     def test_first_code_is_zero_and_counter_advances_for_new_urls(self):
         shortener = URLShortener()
 
@@ -40,6 +49,10 @@ class URLShortenerTests(unittest.TestCase):
 
         with self.assertRaises(KeyError):
             shortener.expand("missing")
+
+
+class LinearProbingURLShortenerTests(URLShortenerTests):
+    table_class = LinearProbingHashTable
 
 
 if __name__ == "__main__":
