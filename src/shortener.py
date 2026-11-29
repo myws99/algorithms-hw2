@@ -1,5 +1,6 @@
 """In-memory URL shortening backed by custom hash tables."""
 
+from collections.abc import Iterator
 from urllib.parse import urlsplit
 
 from src.base62 import encode
@@ -13,6 +14,11 @@ class URLShortener:
         self._url_to_code: HashTable[str] = HashTable()
         self._code_to_url: HashTable[str] = HashTable()
         self._next_code = 0
+
+    @property
+    def bucket_count(self) -> int:
+        """Return the fixed bucket count used for URL storage."""
+        return self._url_to_code.bucket_count
 
     def shorten(self, url: str) -> str:
         """Return the existing or newly assigned code for a valid URL."""
@@ -38,6 +44,12 @@ class URLShortener:
         if url is None:
             raise KeyError(code)
         return url
+
+    def iter_url_codes(
+        self,
+    ) -> Iterator[tuple[int, list[tuple[str, str]]]]:
+        """Yield nonempty URL table buckets and their URL/code entries."""
+        return self._url_to_code.iter_nonempty_buckets()
 
     @staticmethod
     def _validate_url(url: str) -> None:

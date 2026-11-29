@@ -1,6 +1,6 @@
 """A fixed-size, separately chained hash table for string keys."""
 
-from typing import Generic, TypeVar
+from typing import Generic, Iterator, TypeVar
 
 
 _Value = TypeVar("_Value")
@@ -96,3 +96,16 @@ class HashTable(Generic[_Value]):
 
     def __len__(self) -> int:
         return self._size
+
+    def iter_nonempty_buckets(
+        self,
+    ) -> Iterator[tuple[int, list[tuple[str, _Value]]]]:
+        """Yield each nonempty bucket and its entries in chain order."""
+        for bucket_index, head in enumerate(self._buckets):
+            entries: list[tuple[str, _Value]] = []
+            node = head
+            while node is not None:
+                entries.append((node.key, node.value))
+                node = node.next
+            if entries:
+                yield bucket_index, entries
