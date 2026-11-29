@@ -63,9 +63,7 @@ class _URLShortenerHandler(BaseHTTPRequestHandler):
             return
 
         escaped_url = html.escape(url.strip(), quote=True)
-        escaped_code = html.escape(code, quote=True)
-        host = html.escape(self.headers.get("Host", ""), quote=True)
-        short_url = f"http://{host}/{escaped_code}"
+        short_url = self._short_url(code)
         page = (
             "<!doctype html><html><head><meta charset=\"utf-8\">"
             "<title>Short URL</title></head><body>"
@@ -84,6 +82,14 @@ class _URLShortenerHandler(BaseHTTPRequestHandler):
 
     def _method_not_allowed(self) -> None:
         self.send_error(405, "Method Not Allowed")
+
+    def _short_url(self, code: str) -> str:
+        host = self.headers.get("X-Forwarded-Host") or self.headers.get("Host", "")
+        protocol = self.headers.get("X-Forwarded-Proto") or "http"
+        escaped_host = html.escape(host, quote=True)
+        escaped_protocol = html.escape(protocol, quote=True)
+        escaped_code = html.escape(code, quote=True)
+        return f"{escaped_protocol}://{escaped_host}/{escaped_code}"
 
     def _form_page(self, url: str = "", error: str = "") -> str:
         escaped_url = html.escape(url, quote=True)
@@ -133,8 +139,7 @@ class _URLShortenerHandler(BaseHTTPRequestHandler):
     def _table_node(self, url: str, code: str, bucket_count: int) -> str:
         escaped_url = html.escape(url, quote=True)
         escaped_code = html.escape(code, quote=True)
-        host = html.escape(self.headers.get("Host", ""), quote=True)
-        short_url = f"http://{host}/{escaped_code}"
+        short_url = self._short_url(code)
         steps: list[str] = []
         current_hash = 0
         for character in url:

@@ -50,6 +50,41 @@ class ServerRouteTests(unittest.TestCase):
         self.assertIn(url, body)
         self.assertIn('href="http://short.example:8000/0"', body)
 
+    def test_post_uses_forwarded_host_and_proto_when_present(self):
+        status, _, body = self._request(
+            "POST",
+            "/",
+            urlencode({"url": "https://example.com/path"}),
+            {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "Host": "localhost:8000",
+                "X-Forwarded-Host": "myspace-8000.app.github.dev",
+                "X-Forwarded-Proto": "https",
+            },
+        )
+
+        self.assertEqual(status, 200)
+        self.assertIn(
+            'href="https://myspace-8000.app.github.dev/0"',
+            body,
+        )
+
+        table_status, _, table_body = self._request(
+            "GET",
+            "/table",
+            headers={
+                "Host": "localhost:8000",
+                "X-Forwarded-Host": "myspace-8000.app.github.dev",
+                "X-Forwarded-Proto": "https",
+            },
+        )
+
+        self.assertEqual(table_status, 200)
+        self.assertIn(
+            'href="https://myspace-8000.app.github.dev/0"',
+            table_body,
+        )
+
     def test_invalid_post_renders_an_escaped_error_form(self):
         status, _, body = self._request(
             "POST",
