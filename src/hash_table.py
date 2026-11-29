@@ -2,6 +2,8 @@
 
 from typing import Generic, Iterator, TypeVar
 
+from src.linear_probing import LinearProbingHashTable as LinearProbingHashTable
+
 
 _Value = TypeVar("_Value")
 

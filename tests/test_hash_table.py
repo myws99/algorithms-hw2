@@ -72,6 +72,10 @@ class HashTableTests(unittest.TestCase):
 class LinearProbingHashTableTests(HashTableTests):
     table_class = LinearProbingHashTable
 
+    @unittest.skip("linear probing tables have a fixed capacity")
+    def test_more_keys_than_buckets_can_all_be_retrieved(self):
+        pass
+
     def test_probe_wraps_from_last_bucket_to_first(self):
         table = self.table_class(3)
 

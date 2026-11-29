@@ -5,14 +5,22 @@ from urllib.parse import urlsplit
 
 from src.base62 import encode
 from src.hash_table import HashTable
+from src.linear_probing import LinearProbingHashTable
+
+
+_TableClass = type[HashTable[str]] | type[LinearProbingHashTable[str]]
+_Table = HashTable[str] | LinearProbingHashTable[str]
 
 
 class URLShortener:
     """Assign sequential base-62 codes to validated HTTP(S) URLs."""
 
-    def __init__(self) -> None:
-        self._url_to_code: HashTable[str] = HashTable()
-        self._code_to_url: HashTable[str] = HashTable()
+    def __init__(self, table_class: _TableClass | None = None) -> None:
+        if table_class is None:
+            table_class = HashTable
+
+        self._url_to_code: _Table = table_class()
+        self._code_to_url: _Table = table_class()
         self._next_code = 0
 
     @property
