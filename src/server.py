@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qsl, urlsplit
 
 from src.base62 import decode
+from src.linear_probing import LinearProbingHashTable
 from src.shortener import URLShortener
 
 
@@ -110,11 +111,13 @@ class _URLShortenerHandler(BaseHTTPRequestHandler):
 
     def _table_page(self) -> str:
         bucket_count = self.server.shortener.bucket_count
-        nonempty_buckets = self.server.shortener.iter_url_codes()
+        nonempty_buckets = list(self.server.shortener.iter_url_codes())
         sections: list[str] = []
         nonempty_count = 0
+        stored_entries: list[tuple[str, str]] = []
         for bucket_index, entries in nonempty_buckets:
             nonempty_count += 1
+            stored_entries.extend(entries)
             rendered_nodes: list[str] = []
             for url, code in entries:
                 rendered_nodes.append(self._table_node(url, code, bucket_count))
@@ -125,6 +128,12 @@ class _URLShortenerHandler(BaseHTTPRequestHandler):
             )
 
         empty_count = bucket_count - nonempty_count
+        linear_table: LinearProbingHashTable[str] = LinearProbingHashTable(
+            bucket_count
+        )
+        for url, code in stored_entries:
+            linear_table.put(url, code)
+
         return (
             "<!doctype html><html><head><meta charset=\"utf-8\">"
             "<title>Hash table</title></head><body>"
@@ -133,7 +142,63 @@ class _URLShortenerHandler(BaseHTTPRequestHandler):
             '<p>Horner formula: h = (h*31 + ord(c)) % '
             f"{bucket_count}</p>"
             f"{''.join(sections)}"
+            f"{self._linear_table_html(linear_table, bucket_count)}"
             "</body></html>"
+        )
+
+    def _linear_table_html(
+        self, table: LinearProbingHashTable[str], bucket_count: int
+    ) -> str:
+        slots: list[tuple[str, str] | None] = [None] * bucket_count
+        for slot_index, entries in table.iter_nonempty_buckets():
+            slots[slot_index] = entries[0]
+
+        rendered_slots: list[str] = []
+        for slot_index, entry in enumerate(slots):
+            if entry is None:
+                rendered_slots.append(
+                    f'<li class="linear-slot empty">Slot {slot_index}: empty</li>'
+                )
+                continue
+
+            url, code = entry
+            rendered_slots.append(
+                f'<li class="linear-slot occupied"><strong>Slot {slot_index}</strong>: '
+                f'<span class="url-key">{html.escape(url, quote=True)}</span> '
+                f'<span class="short-code">{html.escape(code, quote=True)}</span>'
+                f"{self._linear_probe_details(table, url, bucket_count)}</li>"
+            )
+
+        return (
+            '<section class="linear-probing-table">'
+            "<h2>Linear probing table</h2>"
+            f"<p>All {bucket_count} slots are listed. "
+            "The starting slot is the Horner hash value.</p>"
+            f"<ol class=\"linear-slots\">{''.join(rendered_slots)}</ol>"
+            "</section>"
+        )
+
+    def _linear_probe_details(
+        self, table: LinearProbingHashTable[str], key: str, bucket_count: int
+    ) -> str:
+        hash_value = table.hash_key(key)
+        probe_indices = table.probe_indices(key)
+        slot_path = " → ".join(str(index) for index in probe_indices)
+        steps = [
+            f"<li>Horner hash value {hash_value} → start slot {hash_value}.</li>"
+        ]
+        for previous_index, current_index in zip(
+            probe_indices, probe_indices[1:]
+        ):
+            steps.append(
+                f"<li>Next slot = ({previous_index} + 1) % {bucket_count} "
+                f"= {current_index}.</li>"
+            )
+
+        return (
+            "<details><summary>Search path and calculation</summary>"
+            f"<p>Slots inspected in order: {slot_path}</p>"
+            f"<ol>{''.join(steps)}</ol></details>"
         )
 
     def _table_node(self, url: str, code: str, bucket_count: int) -> str:

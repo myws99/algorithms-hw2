@@ -161,6 +161,38 @@ class ServerRouteTests(unittest.TestCase):
         self.assertIn("ord('h')", body)
         self.assertIn("Empty buckets: 4092", body)
 
+    def test_table_shows_linear_slots_and_probe_calculations(self):
+        bucket_urls = {}
+        colliding_urls = None
+        for number in range(4094):
+            url = f"https://example.com/linear/{number}"
+            bucket = 0
+            for character in url:
+                bucket = (bucket * 31 + ord(character)) % 4093
+            if bucket in bucket_urls:
+                colliding_urls = (bucket_urls[bucket], url)
+                break
+            bucket_urls[bucket] = url
+        self.assertIsNotNone(colliding_urls)
+
+        for url in colliding_urls:
+            self._request(
+                "POST",
+                "/",
+                urlencode({"url": url}),
+                {"Content-Type": "application/x-www-form-urlencoded"},
+            )
+
+        status, _, body = self._request("GET", "/table")
+
+        self.assertEqual(status, 200)
+        self.assertIn('<section class="linear-probing-table">', body)
+        self.assertIn('<ol class="linear-slots">', body)
+        self.assertIn('class="linear-slot empty"', body)
+        self.assertIn("Horner hash value", body)
+        self.assertIn("Slots inspected in order:", body)
+        self.assertIn("Next slot = (", body)
+
     def test_unknown_route_is_404_and_unsupported_method_is_405(self):
         self.assertEqual(self._request("GET", "/not/a/route")[0], 404)
         self.assertEqual(self._request("PUT", "/")[0], 405)

@@ -90,6 +90,22 @@ class LinearProbingHashTable(Generic[_Value]):
 
         return None
 
+    def probe_indices(self, key: str) -> tuple[int, ...]:
+        """Return the slots inspected when searching for a key."""
+        index = self.hash_key(key)
+        visited: list[int] = []
+
+        for _ in range(self._bucket_count):
+            visited.append(index)
+            slot = self._slots[index]
+            if slot is None:
+                break
+            if not isinstance(slot, _Tombstone) and slot[0] == key:
+                break
+            index = (index + 1) % self._bucket_count
+
+        return tuple(visited)
+
     def delete(self, key: str) -> bool:
         """Remove a key and report whether it was present."""
         index = self.hash_key(key)

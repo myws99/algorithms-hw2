@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="560" viewBox="0 0 1180 560">
+<title>Measured and theoretical hash-table comparisons</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" font-size="12" fill="#222">
+<line x1="85.00" y1="45" x2="85.00" y2="475" stroke="#e5e7eb"/>
+<text x="85.00" y="495" text-anchor="middle">0.0</text>
+<line x1="162.78" y1="45" x2="162.78" y2="475" stroke="#e5e7eb"/>
+<text x="162.78" y="495" text-anchor="middle">0.1</text>
+<line x1="240.56" y1="45" x2="240.56" y2="475" stroke="#e5e7eb"/>
+<text x="240.56" y="495" text-anchor="middle">0.2</text>
+<line x1="318.33" y1="45" x2="318.33" y2="475" stroke="#e5e7eb"/>
+<text x="318.33" y="495" text-anchor="middle">0.3</text>
+<line x1="396.11" y1="45" x2="396.11" y2="475" stroke="#e5e7eb"/>
+<text x="396.11" y="495" text-anchor="middle">0.4</text>
+<line x1="473.89" y1="45" x2="473.89" y2="475" stroke="#e5e7eb"/>
+<text x="473.89" y="495" text-anchor="middle">0.5</text>
+<line x1="551.67" y1="45" x2="551.67" y2="475" stroke="#e5e7eb"/>
+<text x="551.67" y="495" text-anchor="middle">0.6</text>
+<line x1="629.44" y1="45" x2="629.44" y2="475" stroke="#e5e7eb"/>
+<text x="629.44" y="495" text-anchor="middle">0.7</text>
+<line x1="707.22" y1="45" x2="707.22" y2="475" stroke="#e5e7eb"/>
+<text x="707.22" y="495" text-anchor="middle">0.8</text>
+<line x1="785.00" y1="45" x2="785.00" y2="475" stroke="#e5e7eb"/>
+<text x="785.00" y="495" text-anchor="middle">0.9</text>
+<line x1="85" y1="475.00" x2="785" y2="475.00" stroke="#e5e7eb"/>
+<text x="73" y="479.00" text-anchor="end">0.0</text>
+<line x1="85" y1="389.00" x2="785" y2="389.00" stroke="#e5e7eb"/>
+<text x="73" y="393.00" text-anchor="end">11.2</text>
+<line x1="85" y1="303.00" x2="785" y2="303.00" stroke="#e5e7eb"/>
+<text x="73" y="307.00" text-anchor="end">22.4</text>
+<line x1="85" y1="217.00" x2="785" y2="217.00" stroke="#e5e7eb"/>
+<text x="73" y="221.00" text-anchor="end">33.6</text>
+<line x1="85" y1="131.00" x2="785" y2="131.00" stroke="#e5e7eb"/>
+<text x="73" y="135.00" text-anchor="end">44.8</text>
+<line x1="85" y1="45.00" x2="785" y2="45.00" stroke="#e5e7eb"/>
+<text x="73" y="49.00" text-anchor="end">56.0</text>
+<line x1="85" y1="45" x2="85" y2="475" stroke="#222"/>
+<line x1="85" y1="475" x2="785" y2="475" stroke="#222"/>
+<text x="435.00" y="532" text-anchor="middle" font-size="14">Load factor α</text>
+<text x="20" y="260.00" text-anchor="middle" font-size="14" transform="rotate(-90 20 260.00)">Average comparisons</text>
+<circle cx="162.78" cy="467.04" r="4" fill="#2563eb"/>
+<circle cx="240.56" cy="466.59" r="4" fill="#2563eb"/>
+<circle cx="318.33" cy="466.30" r="4" fill="#2563eb"/>
+<circle cx="396.11" cy="465.80" r="4" fill="#2563eb"/>
+<circle cx="473.89" cy="465.42" r="4" fill="#2563eb"/>
+<circle cx="551.67" cy="464.96" r="4" fill="#2563eb"/>
+<circle cx="629.44" cy="464.68" r="4" fill="#2563eb"/>
+<circle cx="707.22" cy="464.22" r="4" fill="#2563eb"/>
+<circle cx="785.00" cy="464.05" r="4" fill="#2563eb"/>
+<polyline points="162.78,466.94 240.56,466.55 318.33,466.17 396.11,465.79 473.89,465.40 551.67,465.02 629.44,464.63 707.22,464.25 785.00,463.87" fill="none" stroke="#2563eb" stroke-width="2"/>
+<circle cx="162.78" cy="474.27" r="4" fill="#dc2626"/>
+<circle cx="240.56" cy="473.50" r="4" fill="#dc2626"/>
+<circle cx="318.33" cy="472.69" r="4" fill="#dc2626"/>
+<circle cx="396.11" cy="471.95" r="4" fill="#dc2626"/>
+<circle cx="473.89" cy="471.36" r="4" fill="#dc2626"/>
+<circle cx="551.67" cy="470.46" r="4" fill="#dc2626"/>
+<circle cx="629.44" cy="469.57" r="4" fill="#dc2626"/>
+<circle cx="707.22" cy="468.91" r="4" fill="#dc2626"/>
+<circle cx="785.00" cy="468.00" r="4" fill="#dc2626"/>
+<polyline points="162.78,474.23 240.56,473.46 318.33,472.70 396.11,471.93 473.89,471.16 551.67,470.39 629.44,469.62 707.22,468.86 785.00,468.09" fill="none" stroke="#dc2626" stroke-width="2"/>
+<circle cx="162.78" cy="466.96" r="4" fill="#16a34a"/>
+<circle cx="240.56" cy="466.44" r="4" fill="#16a34a"/>
+<circle cx="318.33" cy="465.78" r="4" fill="#16a34a"/>
+<circle cx="396.11" cy="464.95" r="4" fill="#16a34a"/>
+<circle cx="473.89" cy="463.93" r="4" fill="#16a34a"/>
+<circle cx="551.67" cy="460.82" r="4" fill="#16a34a"/>
+<circle cx="629.44" cy="459.27" r="4" fill="#16a34a"/>
+<circle cx="707.22" cy="450.85" r="4" fill="#16a34a"/>
+<circle cx="785.00" cy="433.56" r="4" fill="#16a34a"/>
+<polyline points="162.78,466.89 240.56,466.36 318.33,465.68 396.11,464.76 473.89,463.48 551.67,461.56 629.44,458.36 707.22,451.96 785.00,432.77" fill="none" stroke="#16a34a" stroke-width="2"/>
+<circle cx="162.78" cy="466.48" r="4" fill="#9333ea"/>
+<circle cx="240.56" cy="465.36" r="4" fill="#9333ea"/>
+<circle cx="318.33" cy="463.50" r="4" fill="#9333ea"/>
+<circle cx="396.11" cy="461.14" r="4" fill="#9333ea"/>
+<circle cx="473.89" cy="456.33" r="4" fill="#9333ea"/>
+<circle cx="551.67" cy="444.61" r="4" fill="#9333ea"/>
+<circle cx="629.44" cy="434.01" r="4" fill="#9333ea"/>
+<circle cx="707.22" cy="361.08" r="4" fill="#9333ea"/>
+<circle cx="785.00" cy="79.77" r="4" fill="#9333ea"/>
+<polyline points="162.78,466.42 240.56,465.16 318.33,463.33 396.11,460.50 473.89,455.80 551.67,447.17 629.44,428.50 707.22,375.18 785.00,87.23" fill="none" stroke="#9333ea" stroke-width="2"/>
+<circle cx="825" cy="121" r="4" fill="#2563eb"/>
+<text x="843" y="125">Chaining successful measured</text>
+<line x1="817" y1="155" x2="833" y2="155" stroke="#2563eb" stroke-width="2"/>
+<text x="843" y="159">Chaining successful theory: 1 + α/2</text>
+<circle cx="825" cy="189" r="4" fill="#dc2626"/>
+<text x="843" y="193">Chaining unsuccessful measured</text>
+<line x1="817" y1="223" x2="833" y2="223" stroke="#dc2626" stroke-width="2"/>
+<text x="843" y="227">Chaining unsuccessful theory: α</text>
+<circle cx="825" cy="257" r="4" fill="#16a34a"/>
+<text x="843" y="261">Linear probing successful measured</text>
+<line x1="817" y1="291" x2="833" y2="291" stroke="#16a34a" stroke-width="2"/>
+<text x="843" y="295">Linear probing successful theory: 1/2(1 + 1/(1−α))</text>
+<circle cx="825" cy="325" r="4" fill="#9333ea"/>
+<text x="843" y="329">Linear probing unsuccessful measured</text>
+<line x1="817" y1="359" x2="833" y2="359" stroke="#9333ea" stroke-width="2"/>
+<text x="843" y="363">Linear probing unsuccessful theory: 1/2(1 + 1/(1−α)^2)</text>
+</g>
+</svg>
